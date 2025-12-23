@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>VisionCut AI Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-6">
+
+<h1 class="text-3xl font-bold text-purple-400 mb-6 text-center">
+  🎬 VisionCut AI – Editing Dashboard
+</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+
+  <!-- Transcript -->
+  <div class="bg-gray-800 p-4 rounded-xl shadow">
+    <h2 class="text-lg font-semibold text-purple-300 mb-2">📝 Transcript</h2>
+    <div class="h-40 overflow-y-auto text-sm text-gray-200">
+      {{ text }}
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="bg-gray-800 p-4 rounded-xl shadow">
+    <h2 class="text-lg font-semibold text-purple-300 mb-2">📊 AI Metrics</h2>
+    <p>⭐ Engagement Score: <span class="font-bold">{{ score }}</span></p>
+    <p class="mt-2">🔑 Keywords:</p>
+    <div class="flex flex-wrap mt-1">
+      {% for k in keywords %}
+        <span class="bg-purple-600 text-xs px-2 py-1 rounded mr-2 mb-2">{{ k }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Highlights -->
+  <div class="bg-gray-800 p-4 rounded-xl shadow">
+    <h2 class="text-lg font-semibold text-purple-300 mb-2">🎯 Highlight Segments</h2>
+    <ul class="text-sm list-disc list-inside text-gray-200">
+      {% for h in highlights %}
+        <li>{{ h }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Edit Plan -->
+  <div class="bg-gray-800 p-4 rounded-xl shadow">
+    <h2 class="text-lg font-semibold text-purple-300 mb-2">🧠 AI Edit Plan</h2>
+    <ul class="text-sm list-disc list-inside text-gray-200">
+      {% for step in edit_plan %}
+        <li>{{ step }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+</div>
+
+<div class="text-center mt-8">
+  <a href="/download"
+     class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-xl font-semibold shadow-lg transition">
+    ⬇ Download AI Edited Video
+  </a>
+</div>
+
+</body>
+</html>
